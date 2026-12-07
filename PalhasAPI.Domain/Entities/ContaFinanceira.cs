@@ -1,4 +1,5 @@
 ﻿using PalhasAPI.Domain.Enum;
+using PalhasAPI.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -28,6 +29,17 @@ namespace PalhasAPI.Domain.Entities
             Pago = false;
             Categoria = categoria;
             CriadoEm = DateTime.UtcNow;
+        }
+
+        public void MarcarComoPago()
+        {
+            if (Pago)
+            {
+                throw new BusinessException("Esta conta já foi marcada como paga");
+            }
+
+            Pago = true;
+            PagoEm = DateTime.UtcNow;
         }
 
 

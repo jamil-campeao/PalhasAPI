@@ -22,6 +22,7 @@ builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
 builder.Services.AddScoped<IEstoqueRepository, EstoqueRepository>();
 builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
+builder.Services.AddScoped<IContaFinanceiraRepository, ContaFinanceiraRepository>();
 builder.Services.AddValidatorsFromAssembly(typeof(CriarClienteCommand).Assembly);
 builder.Services.AddMediatR(cfg =>
 {
