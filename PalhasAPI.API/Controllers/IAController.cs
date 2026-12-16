@@ -6,7 +6,7 @@ using PalhasAPI.Application.IA.DTOs;
 namespace PalhasAPI.API.Controllers
 {
     [ApiController]
-    [Route("api/[controler]")]
+    [Route("api/[controller]")]
     public class IAController : ControllerBase
     {
         private readonly IMediator _mediator;

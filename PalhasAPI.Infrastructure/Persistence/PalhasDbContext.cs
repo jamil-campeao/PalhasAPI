@@ -15,6 +15,7 @@ namespace PalhasAPI.Infrastructure.Persistence
         public DbSet<Pagamento> Pagamentos => Set<Pagamento>();
         public DbSet<MovimentacaoEstoque> MovimentacoesEstoque => Set<MovimentacaoEstoque>();
         public DbSet<ContaFinanceira> ContasFinanceiras => Set<ContaFinanceira>();
+        public DbSet<Usuario> Usuarios => Set<Usuario>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
