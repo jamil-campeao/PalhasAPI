@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PalhasAPI.Application.Pedidos.Commands.AtualizarStatusPedido;
 using PalhasAPI.Application.Pedidos.Commands.CriarPedido;
@@ -10,6 +11,7 @@ namespace PalhasAPI.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class PedidosController : ControllerBase
     {
         private readonly IMediator _mediator;

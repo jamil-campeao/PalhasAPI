@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PalhasAPI.Application.Estoque.Commands.RegistrarEntrada;
 using PalhasAPI.Application.Estoque.Commands.RegistrarSaida;
@@ -9,6 +10,7 @@ namespace PalhasAPI.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class EstoqueController : ControllerBase
     {
         private readonly IMediator _mediator;

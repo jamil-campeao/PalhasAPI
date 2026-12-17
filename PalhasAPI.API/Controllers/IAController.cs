@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PalhasAPI.Application.IA.Commands.EnviarMensagem;
 using PalhasAPI.Application.IA.DTOs;
@@ -7,6 +8,7 @@ namespace PalhasAPI.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class IAController : ControllerBase
     {
         private readonly IMediator _mediator;

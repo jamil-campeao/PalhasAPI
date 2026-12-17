@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PalhasAPI.Application.Clientes.Queries.BuscarClientePorId;
 using PalhasAPI.Application.Financeiro.Commands.CriarConta;
@@ -11,6 +12,7 @@ namespace PalhasAPI.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class FinanceiroController : ControllerBase
     {
         private readonly IMediator _mediator;

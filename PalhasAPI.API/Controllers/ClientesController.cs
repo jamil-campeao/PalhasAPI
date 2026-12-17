@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PalhasAPI.Application.Clientes.Commands.AtualizarCliente;
 using PalhasAPI.Application.Clientes.Commands.CriarCliente;
@@ -10,6 +11,7 @@ namespace PalhasAPI.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class ClientesController : ControllerBase
     {
         private readonly IMediator _mediator;
