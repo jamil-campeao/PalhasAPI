@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using PalhasAPI.Domain.Entities;
 using PalhasAPI.Domain.Interfaces;
 using PalhasAPI.Infrastructure.Persistence;
+using System.ComponentModel.DataAnnotations;
 
 namespace PalhasAPI.Infrastructure.Repositories
 {
@@ -33,14 +34,20 @@ namespace PalhasAPI.Infrastructure.Repositories
 
 
 
-        public async Task<List<Pedido>> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<(List<Pedido> Itens, int Total)> GetAllAsync(int pagina, int tamanhoPagina, CancellationToken cancellationToken)
         {
-            return await _context.Pedidos
+            var total = await _context.Pedidos.CountAsync(cancellationToken);
+
+            var itens = await _context.Pedidos
                 .Include(p => p.Cliente)
                 .Include(p => p.Itens)
                     .ThenInclude(i => i.Produto)
                 .OrderByDescending(p => p.CriadoEm)
+                .Skip((pagina - 1) * tamanhoPagina)
+                .Take(tamanhoPagina)
                 .ToListAsync(cancellationToken);
+
+            return (itens, total);
         }
 
 

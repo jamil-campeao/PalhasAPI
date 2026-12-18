@@ -25,7 +25,7 @@ namespace PalhasAPI.Infrastructure.Repositories
             return await _context.ContasFinanceiras.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         }
 
-        public async Task<List<ContaFinanceira>> GetAllAsync(TipoConta? tipo, bool? pago, CancellationToken cancellationToken)
+        public async Task<(List<ContaFinanceira> Itens, int Total)> GetAllAsync(TipoConta? tipo, bool? pago, int pagina, int tamanhoPagina, CancellationToken cancellationToken)
         {
             var query = _context.ContasFinanceiras.AsQueryable();
 
@@ -39,9 +39,15 @@ namespace PalhasAPI.Infrastructure.Repositories
                 query = query.Where(c => c.Pago == pago);
             }
 
-            return await query
+            var total = await query.CountAsync(cancellationToken);
+
+            var itens = await query
                 .OrderBy(c => c.Vencimento)
+                .Skip((pagina - 1) * tamanhoPagina)
+                .Take(tamanhoPagina)
                 .ToListAsync(cancellationToken);
+
+            return (itens, total);
         }
 
         public Task UpdateAsync(ContaFinanceira conta, CancellationToken cancellationToken)

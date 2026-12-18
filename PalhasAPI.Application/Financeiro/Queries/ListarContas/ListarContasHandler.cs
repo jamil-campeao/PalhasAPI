@@ -1,10 +1,11 @@
 ﻿using MediatR;
+using PalhasAPI.Application.Common;
 using PalhasAPI.Application.Financeiro.DTOs;
 using PalhasAPI.Domain.Interfaces;
 
 namespace PalhasAPI.Application.Financeiro.Queries.ListarContas
 {
-    public class ListarContasHandler : IRequestHandler<ListarContasQuery, List<ContaFinanceiraDto>>
+    public class ListarContasHandler : IRequestHandler<ListarContasQuery, PagedResult<ContaFinanceiraDto>>
     {
         private readonly IContaFinanceiraRepository _repository;
 
@@ -13,11 +14,11 @@ namespace PalhasAPI.Application.Financeiro.Queries.ListarContas
             _repository = repository;
         }
 
-        public async Task<List<ContaFinanceiraDto>> Handle(ListarContasQuery request, CancellationToken cancellationToken)
+        public async Task<PagedResult<ContaFinanceiraDto>> Handle(ListarContasQuery request, CancellationToken cancellationToken)
         {
-            var contas = await _repository.GetAllAsync(request.Tipo, request.Pago, cancellationToken);
+            var (contas, totalItens) = await _repository.GetAllAsync(request.Tipo, request.Pago, request.Pagina, request.TamanhoPagina, cancellationToken);
 
-            return contas.Select(c => new ContaFinanceiraDto
+            var itens = contas.Select(c => new ContaFinanceiraDto
             {
                 Id = c.Id,
                 Descricao = c.Descricao,
@@ -31,6 +32,15 @@ namespace PalhasAPI.Application.Financeiro.Queries.ListarContas
                 CriadoEm = c.CriadoEm,
                 Vencida = !c.Pago && c.Vencimento < DateTime.UtcNow
             }).ToList();
+
+            return new PagedResult<ContaFinanceiraDto>
+            {
+                Itens = itens,
+                TotalItens = totalItens,
+                Pagina = request.Pagina,
+                TamanhoPagina = request.TamanhoPagina
+            };
+
         }
     }
 }

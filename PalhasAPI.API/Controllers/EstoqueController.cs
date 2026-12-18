@@ -22,9 +22,14 @@ namespace PalhasAPI.API.Controllers
 
 
         [HttpGet("movimentacoes")]
-        public async Task<IActionResult> ListarMovimentacoes([FromQuery] Guid? produtoId, CancellationToken cancellationToken)
+        public async Task<IActionResult> ListarMovimentacoes(
+            [FromQuery] Guid? produtoId,
+            [FromQuery] int pagina = 1,
+            [FromQuery] int tamanhoPagina = 10,
+            CancellationToken cancellationToken = default
+        )
         {
-            var resultado = await _mediator.Send(new ListarMovimentacoesQuery(produtoId), cancellationToken);
+            var resultado = await _mediator.Send(new ListarMovimentacoesQuery(produtoId, pagina, tamanhoPagina), cancellationToken);
             return Ok(resultado);
         }
 

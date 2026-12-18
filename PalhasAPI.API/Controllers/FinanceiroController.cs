@@ -1,7 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PalhasAPI.Application.Clientes.Queries.BuscarClientePorId;
 using PalhasAPI.Application.Financeiro.Commands.CriarConta;
 using PalhasAPI.Application.Financeiro.Commands.MarcarComoPago;
 using PalhasAPI.Application.Financeiro.Queries.BuscarPorId;
@@ -25,9 +24,15 @@ namespace PalhasAPI.API.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Listar([FromQuery] TipoConta? tipo, [FromQuery] bool? pago, CancellationToken cancellationToken)
+        public async Task<IActionResult> Listar(
+            [FromQuery] TipoConta? tipo,
+            [FromQuery] bool? pago,
+            [FromQuery] int pagina = 1,
+            [FromQuery] int tamanhoPagina = 10,
+            CancellationToken cancellationToken = default
+        )
         {
-            var resultado = await _mediator.Send(new ListarContasQuery(tipo, pago), cancellationToken);
+            var resultado = await _mediator.Send(new ListarContasQuery(tipo, pago, pagina, tamanhoPagina), cancellationToken);
             return Ok(resultado);
         }
 

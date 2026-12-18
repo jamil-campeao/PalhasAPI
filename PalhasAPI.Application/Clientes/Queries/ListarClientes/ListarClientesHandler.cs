@@ -1,11 +1,12 @@
 ﻿
 using MediatR;
 using PalhasAPI.Application.Clientes.DTOs;
+using PalhasAPI.Application.Common;
 using PalhasAPI.Domain.Interfaces;
 
 namespace PalhasAPI.Application.Clientes.Queries.ListarClientes
 {
-    public class ListarClientesHandler : IRequestHandler<ListarClientesQuery, List<ClienteDTO>>
+    public class ListarClientesHandler : IRequestHandler<ListarClientesQuery, PagedResult<ClienteDTO>>
     {
         private readonly IClienteRepository _repository;
 
@@ -14,11 +15,11 @@ namespace PalhasAPI.Application.Clientes.Queries.ListarClientes
             _repository = repository;
         }
 
-        public async Task<List<ClienteDTO>> Handle(ListarClientesQuery request, CancellationToken cancellationToken)
+        public async Task<PagedResult<ClienteDTO>> Handle(ListarClientesQuery request, CancellationToken cancellationToken)
         {
-            var clientes = await _repository.GetAllAsync(request.Filtro, cancellationToken);
+            var (clientes, totalItens) = await _repository.GetAllAsync(request.Filtro, request.Pagina, request.TamanhoPagina, cancellationToken);
 
-            return clientes.Select(c => new ClienteDTO
+            var itens = clientes.Select(c => new ClienteDTO
             {
                 Id = c.Id,
                 Nome = c.Nome,
@@ -27,6 +28,14 @@ namespace PalhasAPI.Application.Clientes.Queries.ListarClientes
                 Ativo = c.Ativo,
                 CriadoEm = c.CriadoEm
             }).ToList();
+
+            return new PagedResult<ClienteDTO>
+            {
+                Itens = itens,
+                TotalItens = totalItens,
+                Pagina = request.Pagina,
+                TamanhoPagina = request.TamanhoPagina
+            };
         }
     }
 }

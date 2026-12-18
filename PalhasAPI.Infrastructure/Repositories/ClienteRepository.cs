@@ -35,7 +35,7 @@ namespace PalhasAPI.Infrastructure.Repositories
             return Task.CompletedTask;
         }
 
-        public async Task<List<Cliente>> GetAllAsync(string? filtro, CancellationToken cancellationToken)
+        public async Task<(List<Cliente> Itens, int Total)> GetAllAsync(string? filtro, int pagina, int tamanhoPagina, CancellationToken cancellationToken)
         {
             var query = _context.Clientes.Where(c => c.Ativo).AsQueryable();
 
@@ -44,7 +44,15 @@ namespace PalhasAPI.Infrastructure.Repositories
                 query = query.Where(c => c.Nome.Contains(filtro) || c.Telefone!.Contains(filtro));
             }
 
-            return await query.ToListAsync(cancellationToken);
+            var total = await query.CountAsync(cancellationToken);
+
+            var itens = await query
+                .OrderBy(c => c.Nome)
+                .Skip((pagina - 1) * tamanhoPagina)
+                .Take(tamanhoPagina)
+                .ToListAsync(cancellationToken);
+
+            return (itens, total);
         }
 
     }

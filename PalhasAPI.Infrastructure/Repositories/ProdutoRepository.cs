@@ -25,7 +25,7 @@ namespace PalhasAPI.Infrastructure.Repositories
             return await _context.Produtos.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         }
 
-        public async Task<List<Produto>> GetAllAsync(string? filtro, CancellationToken cancellationToken)
+        public async Task<(List<Produto> Itens, int Total)> GetAllAsync(string? filtro, int pagina, int tamanhoPagina, CancellationToken cancellationToken)
         {
             var query = _context.Produtos.Where(p => p.Ativo).AsQueryable();
 
@@ -34,7 +34,15 @@ namespace PalhasAPI.Infrastructure.Repositories
                 query = query.Where(p => p.Nome.Contains(filtro));
             }
 
-            return await query.ToListAsync(cancellationToken);
+            var total = await query.CountAsync(cancellationToken);
+
+            var itens = await query
+                .OrderBy(p => p.Nome)
+                .Skip((pagina - 1) * tamanhoPagina)
+                .Take(tamanhoPagina)
+                .ToListAsync(cancellationToken);
+
+            return (itens, total);
 
         }
 

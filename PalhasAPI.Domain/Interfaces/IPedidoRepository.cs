@@ -6,7 +6,7 @@ namespace PalhasAPI.Domain.Interfaces
     {
         Task AddAsync(Pedido pedido, CancellationToken cancellationToken);
         Task<Pedido?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
-        Task<List<Pedido>> GetAllAsync(CancellationToken cancellationToken);
+        Task<(List<Pedido> Itens, int Total)> GetAllAsync(int pagina, int tamanhoPagina, CancellationToken cancellationToken);
         Task UpdateAsync(Pedido pedido, CancellationToken cancellationToken);
         Task SaveChangesAsync(CancellationToken cancellationToken);
     }

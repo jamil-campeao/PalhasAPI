@@ -1,12 +1,14 @@
 ﻿
 
 using MediatR;
+using PalhasAPI.Application.Common;
+using PalhasAPI.Application.Financeiro.DTOs;
 using PalhasAPI.Application.Pedidos.DTOs;
 using PalhasAPI.Domain.Interfaces;
 
 namespace PalhasAPI.Application.Pedidos.Queries.ListarPedidos
 {
-    public class ListarPedidosHandler : IRequestHandler<ListarPedidosQuery, List<PedidoDto>>
+    public class ListarPedidosHandler : IRequestHandler<ListarPedidosQuery, PagedResult<PedidoDto>>
     {
         private readonly IPedidoRepository _repository;
 
@@ -15,11 +17,11 @@ namespace PalhasAPI.Application.Pedidos.Queries.ListarPedidos
             _repository = repository;
         }
 
-        public async Task<List<PedidoDto>> Handle(ListarPedidosQuery request, CancellationToken cancellationToken)
+        public async Task<PagedResult<PedidoDto>> Handle(ListarPedidosQuery request, CancellationToken cancellationToken)
         {
-            var pedidos = await _repository.GetAllAsync(cancellationToken);
+            var (pedidos, totalItens) = await _repository.GetAllAsync(request.Pagina, request.TamanhoPagina, cancellationToken);
 
-            return pedidos.Select(p => new PedidoDto
+            var itens = pedidos.Select(p => new PedidoDto
             {
                 Id = p.Id,
                 Numero = p.Numero,
@@ -41,6 +43,15 @@ namespace PalhasAPI.Application.Pedidos.Queries.ListarPedidos
                     Subtotal = i.Subtotal
                 }).ToList()
             }).ToList();
+
+            return new PagedResult<PedidoDto>
+            {
+                Itens = itens,
+                TotalItens = totalItens,
+                Pagina = request.Pagina,
+                TamanhoPagina = request.TamanhoPagina
+            };
+
         }
     }
 }

@@ -8,6 +8,6 @@ namespace PalhasAPI.Domain.Interfaces
         Task<Cliente?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
         Task SaveChangesAsync(CancellationToken cancellationToken);
         Task UpdateAsync(Cliente cliente, CancellationToken cancellationToken);
-        Task <List<Cliente>> GetAllAsync(string? filtro, CancellationToken cancellationToken);
+        Task <(List<Cliente> Itens, int Total)> GetAllAsync(string? filtro, int pagina, int tamanhoPagina, CancellationToken cancellationToken);
     }
 }

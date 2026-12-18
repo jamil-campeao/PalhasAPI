@@ -29,9 +29,9 @@ namespace PalhasAPI.Application.IA.Commands.EnviarMensagem
 
         public async Task<RespostaIADto> Handle(EnviarMensagemCommand request, CancellationToken cancellationToken)
         {
-            var produtos = await _produtoRepository.GetAllAsync(null, cancellationToken);
-            var contas = await _contaFinanceiraRepository.GetAllAsync(null, null, cancellationToken);
-            var pedidos = await _pedidoRepository.GetAllAsync(cancellationToken);
+            var (produtos, _) = await _produtoRepository.GetAllAsync(null, 1, 100, cancellationToken);
+            var (contas, _) = await _contaFinanceiraRepository.GetAllAsync(null, null, 1, 100, cancellationToken);
+            var (pedidos, _) = await _pedidoRepository.GetAllAsync(1, 100, cancellationToken);
 
             var contexto = $"""
             Você é uma assistente de negócios para uma confeiteira que vende palhas italianas.

@@ -5,7 +5,6 @@ using PalhasAPI.Application.Produtos.Commands.AtualizarProduto;
 using PalhasAPI.Application.Produtos.Commands.CriarProduto;
 using PalhasAPI.Application.Produtos.Queries.BuscarProdutoPorid;
 using PalhasAPI.Application.Produtos.Queries.ListarProdutos;
-using System.Linq.Expressions;
 
 namespace PalhasAPI.API.Controllers
 {
@@ -23,9 +22,14 @@ namespace PalhasAPI.API.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Listar([FromQuery] string? filtro, CancellationToken cancellationToken)
+        public async Task<IActionResult> Listar(
+            [FromQuery] string? filtro,
+            [FromQuery] int pagina = 1,
+            [FromQuery] int tamanhoPagina = 10,
+            CancellationToken cancellationToken = default
+        )
         {
-            var resultado = await _mediator.Send(new ListarProdutosQuery(filtro), cancellationToken);
+            var resultado = await _mediator.Send(new ListarProdutosQuery(filtro, pagina, tamanhoPagina), cancellationToken);
             return Ok(resultado);
         }
 

@@ -23,9 +23,13 @@ namespace PalhasAPI.API.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Listar(CancellationToken cancellationToken)
+        public async Task<IActionResult> Listar(
+            [FromQuery] int pagina = 1,
+            [FromQuery] int tamanhoPagina = 10,
+            CancellationToken cancellationToken = default
+        )
         {
-            var resultado = await _mediator.Send(new ListarPedidosQuery(), cancellationToken);
+            var resultado = await _mediator.Send(new ListarPedidosQuery(pagina, tamanhoPagina), cancellationToken);
             return Ok(resultado);
         }
 
