@@ -61,6 +61,7 @@ builder.Services.AddOpenApi(options =>
 });
 
 var app = builder.Build();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
