@@ -21,12 +21,8 @@ namespace PalhasAPI.Application.Auth.Commands.Login
         {
             var usuario = await _repository.GetByEmailAsync(request.Email, cancellationToken) ?? throw new BusinessException("E-mail ou senha inválidos");
 
-            var senhaValida = BCrypt.Net.BCrypt.Verify(request.Senha, usuario.SenhaHash);
-
-            if (!senhaValida)
-            {
-                throw new BusinessException("E-mail ou senha inválidos");
-            }
+            if (!BCrypt.Net.BCrypt.Verify(request.Senha, usuario.SenhaHash))
+                throw new BusinessException("E-mail ou senha incorretos");
 
             var token = _jwtService.GerarToken(usuario);
 
