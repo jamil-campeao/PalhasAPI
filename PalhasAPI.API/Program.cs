@@ -89,10 +89,26 @@ app.UseMiddleware<ExceptionMiddleware>();
 
 app.MapControllers();
 
+
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<PalhasDbContext>();
-    db.Database.Migrate();
+
+    var retries = 5;
+    while (retries > 0)
+    {
+        try
+        {
+            db.Database.Migrate();
+            break;
+        }
+        catch
+        {
+            retries--;
+            if (retries == 0) throw;
+            Thread.Sleep(3000);
+        }
+    }
 }
 
 app.Run();
