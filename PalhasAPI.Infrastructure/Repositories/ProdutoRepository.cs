@@ -31,7 +31,7 @@ namespace PalhasAPI.Infrastructure.Repositories
 
             if (!string.IsNullOrWhiteSpace(filtro))
             {
-                query = query.Where(p => p.Nome.Contains(filtro));
+                query = query.Where(p => EF.Functions.ILike(p.Nome, $"%{filtro}%"));
             }
 
             var total = await query.CountAsync(cancellationToken);

@@ -61,6 +61,21 @@ namespace PalhasAPI.Domain.Entities
                 throw new BusinessException($"Status '{novoStatus}' inválido.");
             }
 
+            var transicoesValidas = new Dictionary<StatusPedido, List<StatusPedido>>
+            {
+                { StatusPedido.Pendente, [StatusPedido.Confirmado, StatusPedido.Cancelado] },
+                { StatusPedido.Confirmado, [StatusPedido.EmProducao, StatusPedido.Cancelado] },
+                { StatusPedido.EmProducao, [StatusPedido.Pronto, StatusPedido.Cancelado] },
+                { StatusPedido.Pronto, [StatusPedido.Entregue, StatusPedido.Cancelado] },
+                { StatusPedido.Entregue, [] },
+                { StatusPedido.Cancelado, [] }
+            };
+
+            if (!transicoesValidas[Status].Contains(novoStatus))
+            {
+                throw new BusinessException($"Não é possível mudar o status de '{Status}' para '{novoStatus}'.");
+            }
+
             Status = novoStatus;
         }
     }

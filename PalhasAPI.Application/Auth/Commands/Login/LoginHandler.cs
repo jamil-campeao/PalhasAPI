@@ -19,7 +19,7 @@ namespace PalhasAPI.Application.Auth.Commands.Login
 
         public async Task<LoginDto> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
-            var usuario = await _repository.GetByEmailAsync(request.Email, cancellationToken) ?? throw new BusinessException("E-mail ou senha inválidos");
+            var usuario = await _repository.GetByEmailAsync(request.Email, cancellationToken) ?? throw new BusinessException("E-mail ou senha incorretos");
 
             if (!BCrypt.Net.BCrypt.Verify(request.Senha, usuario.SenhaHash))
                 throw new BusinessException("E-mail ou senha incorretos");

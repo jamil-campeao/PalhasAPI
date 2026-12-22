@@ -28,6 +28,7 @@ namespace PalhasAPI.Application.Financeiro.Queries.BuscarContaPorId
                 TipoDescricao = conta.Tipo.ToString(),
                 Vencimento = conta.Vencimento,
                 PagoEm = conta.PagoEm,
+                Pago = conta.Pago,
                 Categoria = conta.Categoria,
                 CriadoEm = conta.CriadoEm,
                 Vencida = !conta.Pago && conta.Vencimento < DateTime.UtcNow
